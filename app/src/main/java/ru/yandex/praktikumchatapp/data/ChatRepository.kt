@@ -8,12 +8,6 @@ class ChatRepository(
     private val api: ChatApi = ChatApi()
 ) {
 
-    companion object {
-        private const val INITIAL_RETRY_DELAY = 250L
-        private const val DELAY_FACTOR = 2
-        private const val MAX_RETRY_ATTEMPTS = 3
-    }
-
     fun getReplyMessage(): Flow<String> {
         var currentDelay = INITIAL_RETRY_DELAY
         return api.getReply()
@@ -26,5 +20,11 @@ class ChatRepository(
                     false
                 }
             }
+    }
+
+    companion object {
+        private const val INITIAL_RETRY_DELAY = 250L
+        private const val DELAY_FACTOR = 2
+        private const val MAX_RETRY_ATTEMPTS = 3
     }
 }
